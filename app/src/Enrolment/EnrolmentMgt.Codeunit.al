@@ -34,6 +34,10 @@ codeunit 50000 "GBC Enrolment Mgt."
 
     procedure Cancel(var Enrolment: Record "GBC Enrolment")
     begin
+        if Enrolment.Status = Enrolment.Status::Cancelled then
+            Enrolment.FieldError(Status);
+
+        CourseFeeMgt.RemoveInvoice(Enrolment);
         Enrolment.Status := Enrolment.Status::Cancelled;
         Enrolment.Modify(true);
     end;

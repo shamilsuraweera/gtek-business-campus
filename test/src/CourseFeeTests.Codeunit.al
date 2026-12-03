@@ -57,6 +57,49 @@ codeunit 50101 "GBC Course Fee Tests"
         Assert.ExpectedError('Customer No.');
     end;
 
+    [Test]
+    procedure CancelDeletesUnpostedInvoice()
+    var
+        SalesHeader: Record "Sales Header";
+        Enrolment: Record "GBC Enrolment";
+        InvoiceNo: Code[20];
+    begin
+        CreateConfirmedPaidEnrolment(Enrolment, 'F4', 'FS4');
+        InvoiceNo := Enrolment."Sales Invoice No.";
+
+        EnrolmentMgt.Cancel(Enrolment);
+
+        Assert.IsFalse(SalesHeader.Get(SalesHeader."Document Type"::Invoice, InvoiceNo), 'Invoice must be deleted.');
+        Assert.AreEqual('', Enrolment."Sales Invoice No.", 'Invoice no. must be cleared.');
+    end;
+
+    [Test]
+    procedure CancelFailsWhenInvoiceIsPosted()
+    var
+        SalesHeader: Record "Sales Header";
+        Enrolment: Record "GBC Enrolment";
+    begin
+        CreateConfirmedPaidEnrolment(Enrolment, 'F5', 'FS5');
+        SalesHeader.Get(SalesHeader."Document Type"::Invoice, Enrolment."Sales Invoice No.");
+        LibrarySales.PostSalesDocument(SalesHeader, true, true);
+
+        asserterror EnrolmentMgt.Cancel(Enrolment);
+
+        Assert.ExpectedError('has been posted');
+    end;
+
+    local procedure CreateConfirmedPaidEnrolment(var Enrolment: Record "GBC Enrolment"; CourseCode: Code[20]; StudentNo: Code[20])
+    var
+        Customer: Record Customer;
+    begin
+        SetupFeeAccount();
+        LibrarySales.CreateCustomer(Customer);
+        CreateCourse(CourseCode, 500);
+        CreateStudent(StudentNo, Customer."No.");
+        Enrolment := EnrolmentMgt.Enrol(CourseCode, StudentNo);
+        EnrolmentMgt.Confirm(Enrolment);
+    end;
+
     local procedure SetupFeeAccount()
     var
         Setup: Record "GBC LMS Setup";
