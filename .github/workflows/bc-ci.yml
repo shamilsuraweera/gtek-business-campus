@@ -20,7 +20,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Publish and test in a Business Central container
         shell: pwsh
@@ -28,7 +28,7 @@ jobs:
 
       - name: Upload test results and apps
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: bc-results
           path: |
