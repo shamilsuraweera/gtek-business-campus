@@ -1,0 +1,15 @@
+{
+  "id": "162f1f4e-7f01-4db1-a0d6-3597e5a955f3",
+  "name": "GBC LMS Test",
+  "publisher": "GTEK",
+  "version": "1.0.0.0",
+  "platform": "28.0.0.0",
+  "application": "28.0.0.0",
+  "runtime": "17.0",
+  "idRanges": [{ "from": 50100, "to": 50199 }],
+  "features": ["NoImplicitWith"],
+  "dependencies": [
+    { "id": "86286b9e-ef07-44ff-b08d-1bd517e126cb", "name": "GBC LMS", "publisher": "GTEK", "version": "1.0.0.0" },
+    { "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14", "name": "Library Assert", "publisher": "Microsoft", "version": "28.0.0.0" }
+  ]
+}

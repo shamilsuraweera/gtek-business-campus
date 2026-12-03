@@ -1,0 +1,41 @@
+table 50002 "GBC Enrolment"
+{
+    Caption = 'Enrolment';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "Entry No."; Integer)
+        {
+            Caption = 'Entry No.';
+            AutoIncrement = true;
+        }
+        field(2; "Course Code"; Code[20])
+        {
+            Caption = 'Course Code';
+            TableRelation = "GBC Course";
+        }
+        field(3; "Student No."; Code[20])
+        {
+            Caption = 'Student No.';
+            TableRelation = "GBC Student";
+        }
+        field(4; Status; Enum "GBC Enrolment Status")
+        {
+            Caption = 'Status';
+        }
+        field(5; "Enrolment Date"; Date)
+        {
+            Caption = 'Enrolment Date';
+        }
+    }
+
+    keys
+    {
+        key(PK; "Entry No.")
+        {
+            Clustered = true;
+        }
+        key(CourseStatus; "Course Code", Status) { }
+    }
+}
