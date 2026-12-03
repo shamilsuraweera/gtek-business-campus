@@ -27,6 +27,20 @@ table 50000 "GBC Course"
             MinValue = 0;
             AutoFormatType = 1;
         }
+        field(5; "Pass Mark"; Decimal)
+        {
+            Caption = 'Pass Mark';
+            MinValue = 0;
+            MaxValue = 100;
+            AutoFormatType = 0;
+        }
+        field(6; "Min. Attendance %"; Decimal)
+        {
+            Caption = 'Min. Attendance %';
+            MinValue = 0;
+            MaxValue = 100;
+            AutoFormatType = 0;
+        }
     }
 
     keys

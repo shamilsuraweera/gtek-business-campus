@@ -33,6 +33,30 @@ table 50002 "GBC Enrolment"
             Caption = 'Sales Invoice No.';
             Editable = false;
         }
+        field(7; Score; Decimal)
+        {
+            Caption = 'Score';
+            MinValue = 0;
+            MaxValue = 100;
+            AutoFormatType = 0;
+            Editable = false;
+        }
+        field(8; "Score Entered"; Boolean)
+        {
+            Caption = 'Score Entered';
+            Editable = false;
+        }
+        field(9; "Attendance %"; Decimal)
+        {
+            Caption = 'Attendance %';
+            AutoFormatType = 0;
+            Editable = false;
+        }
+        field(10; Result; Enum "GBC Course Result")
+        {
+            Caption = 'Result';
+            Editable = false;
+        }
     }
 
     keys

@@ -39,6 +39,7 @@ codeunit 50000 "GBC Enrolment Mgt."
 
         CourseFeeMgt.RemoveInvoice(Enrolment);
         Enrolment.Status := Enrolment.Status::Cancelled;
+        Enrolment.Result := Enrolment.Result::" ";
         Enrolment.Modify(true);
     end;
 
