@@ -14,12 +14,12 @@ $artifact = Get-BCArtifactUrl -type Sandbox -country w1 -version '28.5' -select 
 try {
     Run-AlPipeline `
         -pipelineName 'gbclms' `
+        -imageName '' `
         -baseFolder $baseFolder `
         -appFolders 'app' `
         -testFolders 'test' `
         -artifact $artifact `
         -credential $credential `
-        -accept_eula `
         -installTestRunner `
         -installTestFramework `
         -installTestLibraries `
