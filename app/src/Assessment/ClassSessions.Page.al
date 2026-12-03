@@ -5,6 +5,32 @@ page 50007 "GBC Class Sessions"
     SourceTable = "GBC Class Session";
     ApplicationArea = All;
 
+    actions
+    {
+        area(Processing)
+        {
+            action(AttendanceSheet)
+            {
+                Caption = 'Attendance Sheet';
+                ToolTip = 'Mark attendance for the whole class.';
+                Image = Absence;
+
+                trigger OnAction()
+                var
+                    Sheet: Page "GBC Attendance Sheet";
+                begin
+                    Rec.TestField("Session No.");
+                    Sheet.SetSession(Rec);
+                    Sheet.Run();
+                end;
+            }
+        }
+        area(Promoted)
+        {
+            actionref(AttendanceSheet_Promoted; AttendanceSheet) { }
+        }
+    }
+
     layout
     {
         area(Content)

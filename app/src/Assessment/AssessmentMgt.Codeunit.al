@@ -21,6 +21,29 @@ codeunit 50002 "GBC Assessment Mgt."
             Attendance.Insert(true);
     end;
 
+    procedure IsPresent(EnrolmentEntryNo: Integer; SessionNo: Integer): Boolean
+    var
+        Attendance: Record "GBC Attendance";
+    begin
+        if Attendance.Get(EnrolmentEntryNo, SessionNo) then
+            exit(Attendance.Present);
+        exit(false);
+    end;
+
+    /// Marks every confirmed student of the course present. Final results are left unchanged.
+    procedure MarkAllPresent(ClassSession: Record "GBC Class Session")
+    var
+        Enrolment: Record "GBC Enrolment";
+    begin
+        Enrolment.SetRange("Course Code", ClassSession."Course Code");
+        Enrolment.SetRange(Status, Enrolment.Status::Confirmed);
+        Enrolment.SetRange(Result, Enrolment.Result::" ");
+        if Enrolment.FindSet() then
+            repeat
+                MarkAttendance(Enrolment, ClassSession."Session No.", true);
+            until Enrolment.Next() = 0;
+    end;
+
     procedure EnterScore(var Enrolment: Record "GBC Enrolment"; NewScore: Decimal)
     begin
         CheckOpen(Enrolment."Entry No.");
