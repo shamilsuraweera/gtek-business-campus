@@ -8,6 +8,10 @@ permissionset 50000 "GBC LMS"
         tabledata "GBC Student" = RIMD,
         tabledata "GBC Enrolment" = RIMD,
         tabledata "GBC LMS Setup" = RIMD,
+        tabledata "GBC Class Session" = RIMD,
+        tabledata "GBC Attendance" = RIMD,
+        table "GBC Class Session" = X,
+        table "GBC Attendance" = X,
         table "GBC Course" = X,
         table "GBC Student" = X,
         table "GBC Enrolment" = X,
@@ -20,5 +24,9 @@ permissionset 50000 "GBC LMS"
         page "GBC Enrolment List" = X,
         page "GBC New Enrolment" = X,
         codeunit "GBC Enrolment Mgt." = X,
-        codeunit "GBC Course Fee Mgt." = X;
+        codeunit "GBC Course Fee Mgt." = X,
+        page "GBC Class Sessions" = X,
+        page "GBC Attendance" = X,
+        page "GBC Enter Score" = X,
+        codeunit "GBC Assessment Mgt." = X;
 }

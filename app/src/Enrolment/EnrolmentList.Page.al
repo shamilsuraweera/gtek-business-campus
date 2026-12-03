@@ -19,6 +19,9 @@ page 50005 "GBC Enrolment List"
                 field(Status; Rec.Status) { ToolTip = 'Specifies the enrolment status.'; }
                 field("Enrolment Date"; Rec."Enrolment Date") { ToolTip = 'Specifies when the student enrolled.'; }
                 field("Sales Invoice No."; Rec."Sales Invoice No.") { ToolTip = 'Specifies the course fee invoice.'; }
+                field(Score; Rec.Score) { ToolTip = 'Specifies the score.'; }
+                field("Attendance %"; Rec."Attendance %") { ToolTip = 'Specifies the attendance when the result was finalised.'; }
+                field(Result; Rec.Result) { ToolTip = 'Specifies the final result.'; }
             }
         }
     }
@@ -27,6 +30,47 @@ page 50005 "GBC Enrolment List"
     {
         area(Processing)
         {
+            action(EnterScore)
+            {
+                Caption = 'Enter Score';
+                ToolTip = 'Enter the score for this enrolment.';
+                Image = Edit;
+
+                trigger OnAction()
+                var
+                    ScoreDialog: Page "GBC Enter Score";
+                begin
+                    ScoreDialog.SetScore(Rec.Score);
+                    if ScoreDialog.RunModal() <> Action::OK then
+                        exit;
+                    AssessmentMgt.EnterScore(Rec, ScoreDialog.GetScore());
+                    CurrPage.Update(false);
+                end;
+            }
+            action(FinaliseResult)
+            {
+                Caption = 'Finalise Result';
+                ToolTip = 'Calculate pass or fail and lock attendance and score.';
+                Image = Completed;
+
+                trigger OnAction()
+                begin
+                    AssessmentMgt.FinaliseResult(Rec);
+                    CurrPage.Update(false);
+                end;
+            }
+            action(ReopenResult)
+            {
+                Caption = 'Reopen Result';
+                ToolTip = 'Clear the final result so attendance and score can change.';
+                Image = ReOpen;
+
+                trigger OnAction()
+                begin
+                    AssessmentMgt.Reopen(Rec);
+                    CurrPage.Update(false);
+                end;
+            }
             action(NewEnrolment)
             {
                 Caption = 'New Enrolment';
@@ -70,8 +114,23 @@ page 50005 "GBC Enrolment List"
                 end;
             }
         }
+        area(Navigation)
+        {
+            action(Attendance)
+            {
+                Caption = 'Attendance';
+                ToolTip = 'Record attendance for this enrolment.';
+                Image = Absence;
+                RunObject = page "GBC Attendance";
+                RunPageLink = "Enrolment Entry No." = field("Entry No."), "Course Code" = field("Course Code");
+            }
+        }
         area(Promoted)
         {
+            actionref(Attendance_Promoted; Attendance) { }
+            actionref(EnterScore_Promoted; EnterScore) { }
+            actionref(Finalise_Promoted; FinaliseResult) { }
+            actionref(Reopen_Promoted; ReopenResult) { }
             actionref(NewEnrolment_Promoted; NewEnrolment) { }
             actionref(Confirm_Promoted; Confirm) { }
             actionref(CancelEnrolment_Promoted; CancelEnrolment) { }
@@ -80,5 +139,6 @@ page 50005 "GBC Enrolment List"
 
     var
         EnrolmentMgt: Codeunit "GBC Enrolment Mgt.";
+        AssessmentMgt: Codeunit "GBC Assessment Mgt.";
         CancelQst: Label 'Cancel this enrolment? Any unposted fee invoice will be deleted.';
 }
