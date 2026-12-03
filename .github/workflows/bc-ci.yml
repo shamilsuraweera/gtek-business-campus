@@ -1,0 +1,38 @@
+name: BC container CI
+
+on:
+  push:
+    branches: [dev]
+    paths: ['app/**', 'test/**', '.github/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bc-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish and test in a Business Central container
+        shell: pwsh
+        run: ./.github/scripts/build-and-test.ps1
+
+      - name: Upload test results and apps
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bc-results
+          path: |
+            .output/**
+            TestResults.xml
+          include-hidden-files: true
+          if-no-files-found: warn
