@@ -37,4 +37,16 @@ table 50001 "GBC Student"
             Clustered = true;
         }
     }
+
+    trigger OnDelete()
+    var
+        Enrolment: Record "GBC Enrolment";
+    begin
+        Enrolment.SetRange("Student No.", "No.");
+        if not Enrolment.IsEmpty() then
+            Error(HasEnrolmentsErr, "No.");
+    end;
+
+    var
+        HasEnrolmentsErr: Label 'Student %1 has enrolments and cannot be deleted.', Comment = '%1 = Student No.';
 }

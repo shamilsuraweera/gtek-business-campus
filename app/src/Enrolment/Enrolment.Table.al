@@ -67,4 +67,21 @@ table 50002 "GBC Enrolment"
         }
         key(CourseStatus; "Course Code", Status) { }
     }
+
+    trigger OnDelete()
+    var
+        Attendance: Record "GBC Attendance";
+    begin
+        if Status = Status::Confirmed then
+            Error(ConfirmedErr, "Entry No.");
+        TestField("Sales Invoice No.", '');
+
+        Attendance.SetRange("Enrolment Entry No.", "Entry No.");
+        if ("Score Entered") or (not Attendance.IsEmpty()) then
+            Error(HasHistoryErr, "Entry No.");
+    end;
+
+    var
+        ConfirmedErr: Label 'Enrolment %1 is confirmed. Cancel it before deleting.', Comment = '%1 = Entry No.';
+        HasHistoryErr: Label 'Enrolment %1 has attendance or a score and cannot be deleted.', Comment = '%1 = Entry No.';
 }

@@ -28,5 +28,6 @@ permissionset 50000 "GBC LMS"
         page "GBC Class Sessions" = X,
         page "GBC Attendance" = X,
         page "GBC Enter Score" = X,
-        codeunit "GBC Assessment Mgt." = X;
+        codeunit "GBC Assessment Mgt." = X,
+        codeunit "GBC Customer Subscribers" = X;
 }

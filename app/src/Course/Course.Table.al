@@ -50,4 +50,20 @@ table 50000 "GBC Course"
             Clustered = true;
         }
     }
+
+    trigger OnDelete()
+    var
+        Enrolment: Record "GBC Enrolment";
+        ClassSession: Record "GBC Class Session";
+    begin
+        Enrolment.SetRange("Course Code", "Code");
+        if not Enrolment.IsEmpty() then
+            Error(HasEnrolmentsErr, "Code");
+
+        ClassSession.SetRange("Course Code", "Code");
+        ClassSession.DeleteAll(true);
+    end;
+
+    var
+        HasEnrolmentsErr: Label 'Course %1 has enrolments and cannot be deleted.', Comment = '%1 = Course Code';
 }
