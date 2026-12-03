@@ -23,6 +23,11 @@ table 50001 "GBC Student"
             DataClassification = EndUserIdentifiableInformation;
             ExtendedDatatype = EMail;
         }
+        field(4; "Customer No."; Code[20])
+        {
+            Caption = 'Customer No.';
+            TableRelation = Customer;
+        }
     }
 
     keys

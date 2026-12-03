@@ -1,6 +1,7 @@
 codeunit 50000 "GBC Enrolment Mgt."
 {
     var
+        CourseFeeMgt: Codeunit "GBC Course Fee Mgt.";
         AlreadyEnrolledErr: Label 'Student %1 is already enrolled in course %2.', Comment = '%1 = Student No., %2 = Course Code';
         CourseFullErr: Label 'Course %1 is full.', Comment = '%1 = Course Code';
 
@@ -26,6 +27,7 @@ codeunit 50000 "GBC Enrolment Mgt."
         Enrolment.TestField(Status, Enrolment.Status::Requested);
         CheckCapacity(Enrolment."Course Code");
 
+        Enrolment."Sales Invoice No." := CourseFeeMgt.CreateInvoice(Enrolment);
         Enrolment.Status := Enrolment.Status::Confirmed;
         Enrolment.Modify(true);
     end;

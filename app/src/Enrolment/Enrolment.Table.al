@@ -28,6 +28,11 @@ table 50002 "GBC Enrolment"
         {
             Caption = 'Enrolment Date';
         }
+        field(6; "Sales Invoice No."; Code[20])
+        {
+            Caption = 'Sales Invoice No.';
+            Editable = false;
+        }
     }
 
     keys
