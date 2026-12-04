@@ -1,6 +1,7 @@
 codeunit 50106 "GBC Attendance Sheet Tests"
 {
     Subtype = Test;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit "Library Assert";

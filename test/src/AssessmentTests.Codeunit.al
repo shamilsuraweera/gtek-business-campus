@@ -1,6 +1,7 @@
 codeunit 50103 "GBC Assessment Tests"
 {
     Subtype = Test;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit "Library Assert";

@@ -1,6 +1,7 @@
 codeunit 50104 "GBC Assessment Page Tests"
 {
     Subtype = Test;
+    TestPermissions = Disabled;
 
     [Test]
     [HandlerFunctions('ScoreHandler')]

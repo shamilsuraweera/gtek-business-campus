@@ -1,6 +1,7 @@
 codeunit 50105 "GBC Deletion Tests"
 {
     Subtype = Test;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit "Library Assert";
