@@ -33,7 +33,11 @@ async function describe(page, label) {
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch();
+  // The container serves plain HTTP on a made-up host name. Without this, Chromium
+  // treats it as insecure and drops cookies that are marked Secure.
+  const browser = await chromium.launch({
+    args: [`--unsafely-treat-insecure-origin-as-secure=${new URL(base).origin}`],
+  });
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, ignoreHTTPSErrors: true });
   let failures = 0;
   try {

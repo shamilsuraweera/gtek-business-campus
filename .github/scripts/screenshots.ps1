@@ -35,7 +35,19 @@ try {
     $env:BC_URL = $url
     $env:SHOT_DIR = Join-Path $baseFolder '.screenshots'
     node (Join-Path $baseFolder 'screenshots/capture.js')
-    if ($LASTEXITCODE -ne 0) { throw 'Some screenshots failed.' }
+    if ($LASTEXITCODE -ne 0) {
+        # Report the server's own errors, which the sign-in page hides.
+        $events = Invoke-ScriptInBcContainer -containerName $containerName -scriptblock {
+            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 1, 2, 3; StartTime = (Get-Date).AddMinutes(-15) } -ErrorAction SilentlyContinue |
+                Select-Object -First 5 |
+                ForEach-Object { "$($_.ProviderName): $($_.Message)" }
+        }
+        foreach ($entry in $events) {
+            $text = $entry -replace "`r?`n", ' '
+            Write-Host "::notice title=Container event::$($text.Substring(0, [Math]::Min(900, $text.Length)))"
+        }
+        throw 'Some screenshots failed.'
+    }
 }
 catch {
     Write-Host "::error title=Screenshot step::$($_.Exception.Message -replace "`r?`n", ' ')"
