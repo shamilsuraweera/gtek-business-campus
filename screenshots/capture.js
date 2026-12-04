@@ -21,6 +21,16 @@ async function settle(page) {
   await page.waitForTimeout(8000);
 }
 
+// Reports what the browser sees as a run annotation, readable without downloading anything.
+async function describe(page, label) {
+  const parts = [`url=${page.url()}`, `title=${await page.title().catch(() => '?')}`];
+  for (const [i, frame] of page.frames().entries()) {
+    const text = await frame.locator('body').innerText({ timeout: 5000 }).catch(() => '?');
+    parts.push(`frame${i}=${text.replace(/\s+/g, ' ').slice(0, 300)}`);
+  }
+  console.log(`::notice title=Browser ${label}::${parts.join(' | ')}`);
+}
+
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
@@ -31,14 +41,16 @@ async function settle(page) {
     await page.fill('#UserName', process.env.BC_USER);
     await page.fill('#Password', process.env.BC_PASSWORD);
     await page.press('#Password', 'Enter');
-    await page.waitForSelector('iframe', { timeout: 180000 });
+    await settle(page);
+    await describe(page, 'after sign-in');
+    await page.waitForSelector('iframe', { state: 'attached', timeout: 180000 });
     await settle(page);
     await page.screenshot({ path: `${out}/00-home.png` });
 
     for (const [name, id] of pages) {
       try {
         await page.goto(`${base}/?page=${id}`, { timeout: 120000 });
-        await page.waitForSelector('iframe', { timeout: 120000 });
+        await page.waitForSelector('iframe', { state: 'attached', timeout: 120000 });
         await settle(page);
         await page.screenshot({ path: `${out}/${name}.png` });
         console.log(`saved ${name}`);
@@ -65,6 +77,7 @@ async function settle(page) {
   } catch (e) {
     failures++;
     await page.screenshot({ path: `${out}/sign-in-failed.png` }).catch(() => {});
+    await describe(page, 'at failure');
     console.log(`::error title=Screenshots::${e.message.split('\n')[0]}`);
   } finally {
     await browser.close();
