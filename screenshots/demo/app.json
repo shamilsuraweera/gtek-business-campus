@@ -1,0 +1,14 @@
+{
+  "id": "921c5e22-1513-4b5e-9b4b-0aad8be548f1",
+  "name": "GBC LMS Demo Data",
+  "publisher": "GTEK",
+  "version": "1.0.0.0",
+  "platform": "28.0.0.0",
+  "application": "28.0.0.0",
+  "runtime": "17.0",
+  "idRanges": [{ "from": 50200, "to": 50299 }],
+  "features": ["NoImplicitWith"],
+  "dependencies": [
+    { "id": "86286b9e-ef07-44ff-b08d-1bd517e126cb", "name": "GBC LMS", "publisher": "GTEK", "version": "1.0.0.0" }
+  ]
+}

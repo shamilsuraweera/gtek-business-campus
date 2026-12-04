@@ -15,3 +15,4 @@ the app or render pages and layouts, so check those on a real Business Central e
 The `BC container CI` GitHub Actions workflow publishes the app to a Business Central
 container on a Windows runner and runs the tests. It runs on pushes to `dev`.
 Download the `bc-results` artifact from the run for the test results.
+The `screenshots` artifact holds pictures of the LMS pages, taken with sample data.

@@ -4,9 +4,8 @@ $ErrorActionPreference = 'Stop'
 Install-Module BcContainerHelper -Force -AllowClobber -Scope CurrentUser
 Import-Module BcContainerHelper
 
-# The container exists only for this job, so its password is random and never stored.
-$password = ConvertTo-SecureString ("P!" + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
-$credential = New-Object pscredential 'admin', $password
+$password = ConvertTo-SecureString $env:BC_PASSWORD -AsPlainText -Force
+$credential = New-Object pscredential $env:BC_USER, $password
 
 $baseFolder = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $artifact = Get-BCArtifactUrl -type Sandbox -country w1 -version '28.5' -select Latest
@@ -23,6 +22,7 @@ try {
         -installTestRunner `
         -installTestFramework `
         -installTestLibraries `
+        -keepContainer `
         -memoryLimit '8G' `
         -buildArtifactFolder (Join-Path $baseFolder '.output') `
         -testResultsFile (Join-Path $baseFolder 'TestResults.xml') `

@@ -3,7 +3,7 @@ name: BC container CI
 on:
   push:
     branches: [dev]
-    paths: ['app/**', 'test/**', '.github/**']
+    paths: ['app/**', 'test/**', 'screenshots/**', '.github/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -22,9 +22,31 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # The container exists only for this job, so its password is random and never stored.
+      - name: Create a temporary container password
+        shell: pwsh
+        run: |
+          $password = 'P!' + [guid]::NewGuid().ToString('N')
+          Write-Host "::add-mask::$password"
+          "BC_USER=admin" >> $env:GITHUB_ENV
+          "BC_PASSWORD=$password" >> $env:GITHUB_ENV
+
       - name: Publish and test in a Business Central container
         shell: pwsh
         run: ./.github/scripts/build-and-test.ps1
+
+      - name: Capture page screenshots
+        shell: pwsh
+        run: ./.github/scripts/screenshots.ps1
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: screenshots
+          path: .screenshots/**
+          include-hidden-files: true
+          if-no-files-found: warn
 
       - name: Upload test results and apps
         if: always()
