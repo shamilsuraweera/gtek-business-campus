@@ -1,6 +1,15 @@
 # Compiles and publishes the apps to a throwaway Business Central container, then runs the tests.
 $ErrorActionPreference = 'Stop'
 
+# A fresh runner can start the job before Docker is up.
+Start-Service docker -ErrorAction SilentlyContinue
+$deadline = (Get-Date).AddMinutes(5)
+do {
+    docker info *> $null
+    if ($LASTEXITCODE -eq 0) { break }
+    Start-Sleep -Seconds 10
+} while ((Get-Date) -lt $deadline)
+
 Install-Module BcContainerHelper -Force -AllowClobber -Scope CurrentUser
 Import-Module BcContainerHelper
 
