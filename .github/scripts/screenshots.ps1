@@ -38,8 +38,9 @@ try {
     if ($LASTEXITCODE -ne 0) {
         # Report the server's own errors, which the sign-in page hides.
         $events = Invoke-ScriptInBcContainer -containerName $containerName -scriptblock {
-            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 1, 2, 3; StartTime = (Get-Date).AddMinutes(-15) } -ErrorAction SilentlyContinue |
-                Select-Object -First 5 |
+            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 1, 2, 3; StartTime = (Get-Date).AddMinutes(-30) } -ErrorAction SilentlyContinue |
+                Where-Object { $_.Message -notmatch 'ThreadPoolStarvation' } |
+                Select-Object -First 8 |
                 ForEach-Object { "$($_.ProviderName): $($_.Message)" }
         }
         foreach ($entry in $events) {

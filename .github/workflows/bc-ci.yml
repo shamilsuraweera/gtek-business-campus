@@ -7,6 +7,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      screenshots:
+        description: Also capture page screenshots (experimental)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,6 +24,10 @@ jobs:
   build-and-test:
     runs-on: windows-latest
     timeout-minutes: 90
+    # Screenshots are experimental and opt-in: tick the box on a manual run,
+    # or put [screenshots] in the commit message of a push.
+    env:
+      WANT_SCREENSHOTS: ${{ inputs.screenshots == true || contains(github.event.head_commit.message, '[screenshots]') }}
     steps:
       - uses: actions/checkout@v5
 
@@ -36,11 +45,14 @@ jobs:
         run: ./.github/scripts/build-and-test.ps1
 
       - name: Capture page screenshots
+        if: env.WANT_SCREENSHOTS == 'true'
+        # A failure here is reported on the run but does not fail the build.
+        continue-on-error: true
         shell: pwsh
         run: ./.github/scripts/screenshots.ps1
 
       - name: Upload screenshots
-        if: always()
+        if: always() && env.WANT_SCREENSHOTS == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: screenshots
